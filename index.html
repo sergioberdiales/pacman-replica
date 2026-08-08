@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#050510" />
+    <title>PAC-MAZE — Arcade web</title>
+    <link rel="stylesheet" href="styles.css?v=2" />
+  </head>
+  <body>
+    <main class="arcade-shell">
+      <header class="topbar">
+        <div class="brand" aria-label="Pac Maze">
+          <span class="brand-puck"></span>
+          <span>PAC-MAZE</span>
+        </div>
+        <button id="soundBtn" class="icon-btn" type="button" aria-label="Activar o desactivar sonido" aria-pressed="true">♪</button>
+      </header>
+
+      <section class="scoreboard" aria-label="Marcador">
+        <div><span class="label">1UP</span><strong id="score">00</strong></div>
+        <div class="high"><span class="label">RÉCORD</span><strong id="highScore">10000</strong></div>
+        <div><span class="label">NIVEL</span><strong id="level">01</strong></div>
+      </section>
+
+      <section class="cabinet">
+        <canvas id="game" width="504" height="528" aria-label="Juego Pac-Maze" role="img"></canvas>
+        <div id="overlay" class="overlay">
+          <div class="overlay-card">
+            <div class="mini-puck"></div>
+            <h1 id="overlayTitle">PAC-MAZE</h1>
+            <p id="overlayText">Come todos los puntos y evita a los fantasmas.</p>
+            <button id="startBtn" class="primary-btn" type="button">JUGAR</button>
+            <span class="key-hint">FLECHAS / WASD</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="statusbar">
+        <div id="lives" class="lives" aria-label="3 vidas"></div>
+        <div id="message" class="message">PULSA JUGAR</div>
+        <button id="pauseBtn" class="text-btn" type="button" aria-label="Pausar juego">PAUSA</button>
+      </section>
+
+      <nav class="controls" aria-label="Controles táctiles">
+        <button class="control up" data-dir="up" aria-label="Arriba">▲</button>
+        <button class="control left" data-dir="left" aria-label="Izquierda">◀</button>
+        <button class="control down" data-dir="down" aria-label="Abajo">▼</button>
+        <button class="control right" data-dir="right" aria-label="Derecha">▶</button>
+      </nav>
+
+      <footer>
+        <span>ESC · PAUSA</span>
+        <span>R · REINICIAR</span>
+      </footer>
+    </main>
+    <script src="game.js?v=4"></script>
+  </body>
+</html>
